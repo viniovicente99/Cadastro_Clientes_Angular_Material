@@ -1,0 +1,135 @@
+<!--ng add @angular/flex-layout@15.0.0-beta.42  -> ajuda a organizar os componentes em forma de grid
+IMPORTANTE NÃO ESQUECER SEMPRE QUE USAR FORMS COM ANGULAR IMPORTAR O ANGULARFORMS
+ng add uuid@11.0.2  -> vai ajudar na lógica de criar um ID para o cliente. -->
+<!--TODOS ESSES CLASS COM OS NOMES SERÃO COLOCADOS NO STYLES.SCSS, QUE É O CSS GLOBAL PARA TODOS OS ARQUIVOS-->
+<div fxLayout="row" fxLayoutAlign="center" ><!--fxLayout: Define a direção do layout flexível do container, Se é uma row, column, etc...   fxLayoutAlign: Define o alinhamento dos elementos filhos dentro de um container-->
+    <div fxLayout="column" fxFlex="1000px"> <!--fxFlex: Define como um elemento cresce ou encolhe dentro de um container com layout flex. Por exemplo: fxFlex="50%" – ocupa 50% da largura/altura do container -->
+        <form class="mt-60" #clientesFrm="ngForm" (ngSubmit)="salvar()">
+            <mat-card  >
+                <mat-card-header >
+                    <mat-card-title >Dados Pessoais</mat-card-title>
+                </mat-card-header>
+                <mat-card-content class="mt-20">
+                    <div fxLayout="row" fxLayoutAlign="left" fxLayoutGap="16px">
+                        <div fxLayout="row" fxFlex="800px">
+                        <mat-form-field class="full-width">
+                            <mat-label>Nome: </mat-label> <!--Não foi necessário importar esse mat-label pq ja faz parte do mat-form-field-->
+                            <input type="text" 
+                            [(ngModel)]="cliente.nome"
+                            name="nome"
+                            placeholder="Digite o nome" 
+                            matInput /> <!-- Esse matInput para dizer que esse input terá o estilo do material input que foi importado no ts.-->
+                        </mat-form-field>
+                    </div>
+                    </div>
+                    
+
+                    <div fxLayout="row" fxLayoutAlign="left" fxLayoutGap="16px">
+                        <div fxLayout="row" fxFlex="800px">
+                        <mat-form-field class="full-width">
+                            <mat-label>Email: </mat-label>
+                            <input 
+                            type="email"
+                            [(ngModel)]="cliente.email"
+                            name="email"
+                            placeholder="Digite o nome" 
+                            matInput />
+                    </mat-form-field>
+                    </div>
+                    </div>
+
+                    <div fxLayout="row" fxLayoutAlign="left" fxLayoutGap="16px">
+                        <div fxLayout="row" fxFlex="600px">
+                        <mat-form-field class="full-width">
+                            <mat-label>CPF: </mat-label> <!--Não foi necessário importar esse mat-label pq ja faz parte do mat-form-field-->
+                            <input 
+                            type="text"
+                            [(ngModel)]="cliente.cpf"
+                            name="cpf"
+                            mask="000.000.000-00"
+                            placeholder="Digite o nome" 
+                            matInput /> <!-- Esse matInput para dizer que esse input terá o estilo do material input que foi importado no ts.-->
+                        </mat-form-field>
+                    </div>
+                    </div>
+
+                    <div fxLayout="row" fxLayoutAlign="left" fxLayoutGap="16px">
+                        <div fxLayout="row" fxFlex="600px">
+                            <mat-form-field class="full-width">
+                                <mat-label>Data de nascimento: *</mat-label> <!--Não foi necessário importar esse mat-label pq ja faz parte do mat-form-field-->
+                                <input 
+                                type="text"
+                                [(ngModel)]="cliente.dataNascimento"
+                                name="dataNascimento"
+                                mask="00/00/0000"
+                                placeholder="Digite o nome" 
+                                matInput/> <!-- Esse matInput para dizer que esse input terá o estilo do material input que foi importado no ts.-->
+                            </mat-form-field>
+
+                            </div>
+                        </div>
+                        <div fxLayout="row" fxLayoutAlign="left" fxLayoutGap="16px">
+                        <div fxLayout="row" fxFlex="600px">
+                            <mat-form-field class="full-width">
+                                <mat-label>UF: *</mat-label>
+                                <mat-select
+                                [(value)]="cliente.uf" 
+                                (selectionChange)="carregarMunicipios($event)">
+                                    <mat-option *ngFor="let uf of estados" [value]="uf.sigla">
+                                        {{ uf.sigla}} - {{uf.nome}}
+
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        </div>
+    
+                        <div fxLayout="row" fxLayoutAlign="left" fxLayoutGap="16px">
+                        <div fxLayout="row" fxFlex="600px">
+                            <mat-form-field class="full-width">
+                                <mat-label>Município *</mat-label>
+                                <mat-select [(value)]="cliente.municipio">
+                                    <mat-option *ngFor="let m of municipios" [value]="m.nome">
+                                        {{ m.nome}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        </div>
+                                        
+                </mat-card-content>
+                <mat-card-actions>
+                    @if(!atualizando){
+                    <div fxLayout="row">
+                    <div fxLayout="column">
+                    <button type="submit" mat-flat-button color="primary" class="full-width">
+                        <mat-icon fontIcon="save"></mat-icon>
+                        Salvar
+                    </button>
+                    </div>
+                    </div>
+                } @else {
+
+                    <div fxLayout="row">
+                    <div fxLayout="column">
+                    <button mat-flat-button color="primary" class="full-width">
+                        <mat-icon fontIcon="refresh"></mat-icon>
+                        Atualizar
+                    </button>
+                    </div>
+                    </div>
+                }
+                    <div fxLayout="row">
+                    <div fxLayout="column">
+                    <button mat-flat-button color="accent" class="ml-5">
+                        <mat-icon fontIcon="backspace"></mat-icon>
+                        Limpar
+                    </button>
+                    </div>
+                    </div>
+                </mat-card-actions>
+            </mat-card>
+        </form>
+    </div>
+
+</div>
